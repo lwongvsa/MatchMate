@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Name Matching Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            min-height: 600px;
+        }
+
+        .privacy-notice {
+            background: #e8f5e8;
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+        }
+
+        h2 {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 12px;
+            padding: 60px 20px;
+            text-align: center;
+            background: #f8f9ff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: #764ba2;
+            background: #f0f2ff;
+            transform: translateY(-2px);
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .upload-subtext {
+            font-size: 14px;
+            color: #999;
+        }
+
+        #file-input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .student-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .student-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            gap: 15px;
+        }
+
+        .student-item:last-child {
+            border-bottom: none;
+        }
+
+        .student-thumbnail {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+        }
+
+        .student-name-input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .remove-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .remove-btn:hover {
+            background: #ff3838;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .game-area {
+            text-align: center;
+        }
+
+        .game-photo {
+            max-width: 300px;
+            max-height: 300px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            margin: 20px 0;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .option-btn {
+            padding: 15px;
+            font-size: 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .score-display {
+            display: flex;
+            justify-content: space-between;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+
+        .final-score {
+            background: #e8f5e8;
+            border: 2px solid #4caf50;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .final-score h3 {
+            color: #2e7d32;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .student-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .game-photo {
+                max-width: 250px;
+                max-height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="privacy-notice">
+            🔒 All data stays in your browser. Nothing is saved on a server.
+        </div>
+
+        <!-- Step 1: Upload Photos -->
+        <div id="upload-step" class="step active">
+            <h1>Student Name Matching Tool</h1>
+            <h2>Step 1: Upload Student Photos</h2>
+            
+            <div class="upload-area" id="upload-area">
+                <div class="upload-icon">📷</div>
+                <div class="upload-text">Drag and drop student photos here</div>
+                <div class="upload-subtext">or click to select files (max 35 photos)</div>
+                <input type="file" id="file-input" multiple accept="image/*">
+            </div>
+
+            <div id="error-container"></div>
+            
+            <div id="uploaded-count" style="margin-top: 15px; text-align: center; color: #666;"></div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn" id="continue-to-edit" disabled>Continue to Edit Names</button>
+                <button class="btn btn-secondary" id="reset-upload">Reset</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Edit Names -->
+        <div id="edit-step" class="step">
+            <h2>Step 2: Edit Student Names</h2>
+            <p style="margin-bottom: 20px; color: #666;">Review and edit the student names extracted from file names:</p>
+            
+            <div class="student-list" id="student-list"></div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-secondary" id="back-to-upload">Back</button>
+                <button class="btn btn-success" id="confirm-list">Confirm List & Start Game</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Game -->
+        <div id="game-step" class="step">
+            <h2>Name Matching Game</h2>
+            
+            <div class="score-display">
+                <div>Score: <span id="score">0</span>/<span id="total-questions">0</span></div>
+                <div>Progress: <span id="current-question">1</span> of <span id="total-students">0</span></div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            
+            <div class="game-area">
+                <div>Who is this student?</div>
+                <img id="game-photo" class="game-photo" src="" alt="Student photo">
+                
+                <div class="options-grid" id="options-grid"></div>
+                
+                <div id="feedback"></div>
+                
+                <button class="btn" id="next-question" style="display: none;">Next Question</button>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-secondary" id="restart-game">Restart Game</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Final Score -->
+        <div id="final-step" class="step">
+            <div class="final-score">
+                <h3>🎉 Game Complete!</h3>
+                <p style="font-size: 1.2em; margin-bottom: 20px;">
+                    Your final score: <span id="final-score-text"></span>
+                </p>
+                <button class="btn btn-success" id="play-again">Play Again</button>
+                <button class="btn btn-secondary" id="start-over">Start Over</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Application state
+        let students = [];
+        let gameQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let gameStarted = false;
+
+        // DOM elements
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('file-input');
+        const errorContainer = document.getElementById('error-container');
+        const uploadedCount = document.getElementById('uploaded-count');
+        const continueToEditBtn = document.getElementById('continue-to-edit');
+        const resetUploadBtn = document.getElementById('reset-upload');
+        const studentList = document.getElementById('student-list');
+        const backToUploadBtn = document.getElementById('back-to-upload');
+        const confirmListBtn = document.getElementById('confirm-list');
+        const gamePhoto = document.getElementById('game-photo');
+        const optionsGrid = document.getElementById('options-grid');
+        const feedbackDiv = document.getElementById('feedback');
+        const nextQuestionBtn = document.getElementById('next-question');
+        const restartGameBtn = document.getElementById('restart-game');
+        const playAgainBtn = document.getElementById('play-again');
+        const startOverBtn = document.getElementById('start-over');
+
+        // Utility functions
+        function showStep(stepId) {
+            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+            document.getElementById(stepId).classList.add('active');
+        }
+
+        function showError(message) {
+            errorContainer.innerHTML = `<div class="error-message">${message}</div>`;
+            setTimeout(() => {
+                errorContainer.innerHTML = '';
+            }, 5000);
+        }
+
+        function extractNameFromFilename(filename) {
+            // Remove file extension and replace underscores/hyphens with spaces
+            return filename
+                .replace(/\.[^/.]+$/, '')
+                .replace(/[_-]/g, ' ')
+                .replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        function validateFile(file) {
+            const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+            if (!validTypes.includes(file.type)) {
+                return `${file.name} is not a valid image format. Please use JPEG, PNG, GIF, or WebP.`;
+            }
+            return null;
+        }
+
+        function updateUploadCount() {
+            uploadedCount.textContent = `${students.length} photo(s) uploaded`;
+            continueToEditBtn.disabled = students.length === 0;
+        }
+
+        // File upload handling
+        function handleFiles(files) {
+            const newFiles = Array.from(files);
+            
+            // Check total limit
+            if (students.length + newFiles.length > 35) {
+                showError(`You can only upload up to 35 photos total. You have ${students.length} photos and are trying to add ${newFiles.length} more.`);
+                return;
+            }
+
+            // Validate and process each file
+            newFiles.forEach(file => {
+                const error = validateFile(file);
+                if (error) {
+                    showError(error);
+                    return;
+                }
+
+                // Check for duplicate names
+                const name = extractNameFromFilename(file.name);
+                const existingStudent = students.find(s => s.name.toLowerCase() === name.toLowerCase());
+                if (existingStudent) {
+                    showError(`A student named "${name}" already exists. Please rename the file or the existing student.`);
+                    return;
+                }
+
+                // Create student object
+                const student = {
+                    id: Date.now() + Math.random(),
+                    name: name,
+                    file: file,
+                    imageUrl: URL.createObjectURL(file)
+                };
+
+                students.push(student);
+            });
+
+            updateUploadCount();
+        }
+
+        // Drag and drop handlers
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        // Student list management
+        function renderStudentList() {
+            studentList.innerHTML = '';
+            
+            students.forEach((student, index) => {
+                const studentItem = document.createElement('div');
+                studentItem.className = 'student-item';
+                studentItem.innerHTML = `
+                    <img src="${student.imageUrl}" alt="${student.name}" class="student-thumbnail">
+                    <input type="text" class="student-name-input" value="${student.name}" 
+                           onchange="updateStudentName(${index}, this.value)"
+                           placeholder="Enter student name">
+                    <button class="remove-btn" onclick="removeStudent(${index})">Remove</button>
+                `;
+                studentList.appendChild(studentItem);
+            });
+        }
+
+        function updateStudentName(index, newName) {
+            if (newName.trim()) {
+                students[index].name = newName.trim();
+            }
+        }
+
+        function removeStudent(index) {
+            URL.revokeObjectURL(students[index].imageUrl);
+            students.splice(index, 1);
+            renderStudentList();
+            updateUploadCount();
+        }
+
+        // Game logic
+        function initializeGame() {
+            if (students.length < 2) {
+                showError('You need at least 2 students to play the game.');
+                return;
+            }
+
+            // Create questions for all students
+            gameQuestions = [...students];
+            shuffleArray(gameQuestions);
+            currentQuestionIndex = 0;
+            score = 0;
+            gameStarted = true;
+
+            document.getElementById('total-questions').textContent = gameQuestions.length;
+            document.getElementById('total-students').textContent = gameQuestions.length;
+            
+            showNextQuestion();
+            showStep('game-step');
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function showNextQuestion() {
+            if (currentQuestionIndex >= gameQuestions.length) {
+                showFinalScore();
+                return;
+            }
+
+            const currentStudent = gameQuestions[currentQuestionIndex];
+            gamePhoto.src = currentStudent.imageUrl;
+            gamePhoto.alt = currentStudent.name;
+
+            // Update progress
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            document.getElementById('score').textContent = score;
+            
+            const progressPercent = ((currentQuestionIndex) / gameQuestions.length) * 100;
+            document.getElementById('progress-fill').style.width = progressPercent + '%';
+
+            // Generate options
+            generateOptions(currentStudent);
+            
+            // Clear feedback and hide next button
+            feedbackDiv.innerHTML = '';
+            nextQuestionBtn.style.display = 'none';
+        }
+
+        function generateOptions(correctStudent) {
+            const options = [correctStudent];
+            
+            // Add 3 random incorrect options
+            const otherStudents = students.filter(s => s.id !== correctStudent.id);
+            while (options.length < 4 && otherStudents.length > 0) {
+                const randomIndex = Math.floor(Math.random() * otherStudents.length);
+                const randomStudent = otherStudents.splice(randomIndex, 1)[0];
+                options.push(randomStudent);
+            }
+
+            // If we don't have enough students, duplicate some names (shouldn't happen with validation)
+            while (options.length < 4) {
+                options.push(options[Math.floor(Math.random() * options.length)]);
+            }
+
+            shuffleArray(options);
+
+            // Render options
+            optionsGrid.innerHTML = '';
+            options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'btn option-btn';
+                button.textContent = option.name;
+                button.onclick = () => selectOption(option.id === correctStudent.id, option.name);
+                optionsGrid.appendChild(button);
+            });
+        }
+
+        function selectOption(isCorrect, selectedName) {
+            // Disable all option buttons
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.disabled = true;
+            });
+
+            if (isCorrect) {
+                score++;
+                feedbackDiv.innerHTML = '<div class="feedback correct">✅ Correct!</div>';
+            } else {
+                const correctName = gameQuestions[currentQuestionIndex].name;
+                feedbackDiv.innerHTML = `<div class="feedback incorrect">❌ Incorrect. The correct answer is ${correctName}.</div>`;
+            }
+
+            // Update score display
+            document.getElementById('score').textContent = score;
+
+            // Show next button
+            nextQuestionBtn.style.display = 'inline-block';
+        }
+
+        function showFinalScore() {
+            const percentage = Math.round((score / gameQuestions.length) * 100);
+            document.getElementById('final-score-text').textContent = `${score}/${gameQuestions.length} (${percentage}%)`;
+            showStep('final-step');
+        }
+
+        // Event listeners
+        continueToEditBtn.addEventListener('click', () => {
+            renderStudentList();
+            showStep('edit-step');
+        });
+
+        resetUploadBtn.addEventListener('click', () => {
+            students.forEach(student => URL.revokeObjectURL(student.imageUrl));
+            students = [];
+            updateUploadCount();
+            fileInput.value = '';
+            errorContainer.innerHTML = '';
+        });
+
+        backToUploadBtn.addEventListener('click', () => {
+            showStep('upload-step');
+        });
+
+        confirmListBtn.addEventListener('click', () => {
+            // Validate that all students have names
+            const invalidStudents = students.filter(s => !s.name.trim());
+            if (invalidStudents.length > 0) {
+                showError('Please ensure all students have names before starting the game.');
+                return;
+            }
+
+            initializeGame();
+        });
+
+        nextQuestionBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            showNextQuestion();
+        });
+
+        restartGameBtn.addEventListener('click', () => {
+            initializeGame();
+        });
+
+        playAgainBtn.addEventListener('click', () => {
+            initializeGame();
+        });
+
+        startOverBtn.addEventListener('click', () => {
+            students.forEach(student => URL.revokeObjectURL(student.imageUrl));
+            students = [];
+            gameQuestions = [];
+            currentQuestionIndex = 0;
+            score = 0;
+            gameStarted = false;
+            updateUploadCount();
+            fileInput.value = '';
+            showStep('upload-step');
+        });
+
+        // Initialize
+        updateUploadCount();
+    </script>
+</body>
+</html>
