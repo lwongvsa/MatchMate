@@ -296,6 +296,147 @@
             margin-bottom: 15px;
         }
 
+        .game-settings {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .setting-group {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .setting-group h3 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.2em;
+        }
+
+        .difficulty-options,
+        .mode-options,
+        .accessibility-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .difficulty-options label,
+        .mode-options label,
+        .accessibility-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .difficulty-options label:hover,
+        .mode-options label:hover,
+        .accessibility-options label:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .keyboard-help {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            padding: 8px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #1976d2;
+        }
+
+        .progress-tracking {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .progress-tracking h4 {
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .difficult-students,
+        .mastered-students {
+            margin-bottom: 15px;
+        }
+
+        .difficult-students h5,
+        .mastered-students h5 {
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .student-tag {
+            display: inline-block;
+            padding: 4px 8px;
+            margin: 2px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .student-tag.difficult {
+            background: #ffebee;
+            border: 1px solid #f44336;
+            color: #d32f2f;
+        }
+
+        .student-tag.mastered {
+            background: #e8f5e8;
+            border: 1px solid #4caf50;
+            color: #2e7d32;
+        }
+
+        /* High Contrast Mode */
+        .high-contrast {
+            background: #000 !important;
+            color: #fff !important;
+        }
+
+        .high-contrast .container {
+            background: #111 !important;
+            color: #fff !important;
+            border: 2px solid #fff;
+        }
+
+        .high-contrast .btn {
+            background: #fff !important;
+            color: #000 !important;
+            border: 2px solid #fff;
+        }
+
+        .high-contrast .option-btn {
+            background: #333 !important;
+            color: #fff !important;
+            border: 2px solid #fff;
+        }
+
+        .high-contrast .option-btn:hover {
+            background: #fff !important;
+            color: #000 !important;
+        }
+
+        /* Screen reader support */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
         @media (max-width: 600px) {
             .container {
                 padding: 20px;
@@ -355,17 +496,87 @@
             
             <div style="text-align: center; margin-top: 20px;">
                 <button class="btn btn-secondary" id="back-to-upload">Back</button>
-                <button class="btn btn-success" id="confirm-list">Confirm List & Start Game</button>
+                <button class="btn" id="review-mode">Review Students</button>
+                <button class="btn btn-success" id="confirm-list">Start Game</button>
             </div>
         </div>
 
-        <!-- Step 3: Game -->
+        <!-- Step 2.5: Review Mode -->
+        <div id="review-step" class="step">
+            <h2>Review Mode - Study Your Students</h2>
+            <p style="margin-bottom: 20px; color: #666; text-align: center;">Take your time to study each student before starting the game. Use keyboard arrows or click to navigate.</p>
+            
+            <div class="review-area">
+                <div class="review-photo-container">
+                    <img id="review-photo" class="game-photo" src="" alt="Student photo">
+                    <h3 id="review-name" style="text-align: center; margin-top: 15px; font-size: 1.5em; color: #333;"></h3>
+                </div>
+                
+                <div class="review-controls" style="text-align: center; margin: 20px 0;">
+                    <button class="btn btn-secondary" id="prev-student" tabindex="0">← Previous (←)</button>
+                    <span id="review-progress" style="margin: 0 20px; font-weight: 600;"></span>
+                    <button class="btn btn-secondary" id="next-student" tabindex="0">Next (→)</button>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn btn-secondary" id="back-to-edit">Back to Edit</button>
+                <button class="btn btn-success" id="start-game-from-review">Start Game</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Game Setup -->
+        <div id="game-setup-step" class="step">
+            <h2>Game Settings</h2>
+            <p style="margin-bottom: 30px; color: #666; text-align: center;">Choose your difficulty level and accessibility options</p>
+            
+            <div class="game-settings">
+                <div class="setting-group">
+                    <h3>Difficulty Level</h3>
+                    <div class="difficulty-options">
+                        <label><input type="radio" name="difficulty" value="2" checked> Easy (2 choices)</label>
+                        <label><input type="radio" name="difficulty" value="3"> Medium (3 choices)</label>
+                        <label><input type="radio" name="difficulty" value="4"> Hard (4 choices)</label>
+                        <label><input type="radio" name="difficulty" value="6"> Expert (6 choices)</label>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <h3>Game Mode</h3>
+                    <div class="mode-options">
+                        <label><input type="radio" name="gameMode" value="normal" checked> Normal - Each student once</label>
+                        <label><input type="radio" name="gameMode" value="focus"> Focus Mode - Repeat difficult students</label>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <h3>Accessibility</h3>
+                    <div class="accessibility-options">
+                        <label><input type="checkbox" id="high-contrast"> High contrast mode</label>
+                        <label><input type="checkbox" id="keyboard-help"> Show keyboard shortcuts</label>
+                        <label><input type="checkbox" id="screen-reader"> Screen reader support</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn btn-secondary" id="back-to-review">Back</button>
+                <button class="btn btn-success" id="start-game-final">Start Game</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Game -->
         <div id="game-step" class="step">
+            <div id="keyboard-shortcuts" class="keyboard-help" style="display: none;">
+                <small>Keyboard: 1-6 for answers, Space for next, R for restart, Esc for menu</small>
+            </div>
+            
             <h2>Name Matching Game</h2>
             
             <div class="score-display">
                 <div>Score: <span id="score">0</span>/<span id="total-questions">0</span></div>
                 <div>Progress: <span id="current-question">1</span> of <span id="total-students">0</span></div>
+                <div id="difficulty-display"></div>
             </div>
             
             <div class="progress-bar">
@@ -373,29 +584,37 @@
             </div>
             
             <div class="game-area">
-                <div>Who is this student?</div>
-                <img id="game-photo" class="game-photo" src="" alt="Student photo">
+                <div class="question-text" aria-live="polite">Who is this student?</div>
+                <img id="game-photo" class="game-photo" src="" alt="Student photo" tabindex="0">
                 
-                <div class="options-grid" id="options-grid"></div>
+                <div class="options-grid" id="options-grid" role="radiogroup" aria-label="Student name options"></div>
                 
-                <div id="feedback"></div>
+                <div id="feedback" aria-live="polite"></div>
                 
-                <button class="btn" id="next-question" style="display: none;">Next Question</button>
+                <button class="btn" id="next-question" style="display: none;" tabindex="0">Next Question (Space)</button>
             </div>
             
             <div style="text-align: center; margin-top: 20px;">
-                <button class="btn btn-secondary" id="restart-game">Restart Game</button>
+                <button class="btn btn-secondary" id="restart-game" tabindex="0">Restart Game (R)</button>
             </div>
         </div>
 
-        <!-- Step 4: Final Score -->
+        <!-- Step 5: Final Score -->
         <div id="final-step" class="step">
             <div class="final-score">
                 <h3>🎉 Game Complete!</h3>
                 <p style="font-size: 1.2em; margin-bottom: 20px;">
                     Your final score: <span id="final-score-text"></span>
                 </p>
+                
+                <div id="progress-tracking" class="progress-tracking">
+                    <h4>Progress Summary</h4>
+                    <div id="difficult-students" class="difficult-students"></div>
+                    <div id="mastered-students" class="mastered-students"></div>
+                </div>
+                
                 <button class="btn btn-success" id="play-again">Play Again</button>
+                <button class="btn" id="focus-mode-btn" style="display: none;">Focus on Difficult Students</button>
                 <button class="btn btn-secondary" id="start-over">Start Over</button>
             </div>
         </div>
@@ -408,6 +627,15 @@
         let currentQuestionIndex = 0;
         let score = 0;
         let gameStarted = false;
+        let reviewIndex = 0;
+        let difficultyLevel = 2;
+        let gameMode = 'normal';
+        let studentProgress = {}; // Track correct/incorrect answers per student
+        let accessibilityOptions = {
+            highContrast: false,
+            keyboardHelp: false,
+            screenReader: false
+        };
 
         // DOM elements
         const uploadArea = document.getElementById('upload-area');
@@ -419,6 +647,15 @@
         const studentList = document.getElementById('student-list');
         const backToUploadBtn = document.getElementById('back-to-upload');
         const confirmListBtn = document.getElementById('confirm-list');
+        const reviewModeBtn = document.getElementById('review-mode');
+        const reviewPhoto = document.getElementById('review-photo');
+        const reviewName = document.getElementById('review-name');
+        const prevStudentBtn = document.getElementById('prev-student');
+        const nextStudentBtn = document.getElementById('next-student');
+        const backToEditBtn = document.getElementById('back-to-edit');
+        const startGameFromReviewBtn = document.getElementById('start-game-from-review');
+        const backToReviewBtn = document.getElementById('back-to-review');
+        const startGameFinalBtn = document.getElementById('start-game-final');
         const gamePhoto = document.getElementById('game-photo');
         const optionsGrid = document.getElementById('options-grid');
         const feedbackDiv = document.getElementById('feedback');
@@ -426,6 +663,7 @@
         const restartGameBtn = document.getElementById('restart-game');
         const playAgainBtn = document.getElementById('play-again');
         const startOverBtn = document.getElementById('start-over');
+        const focusModeBtn = document.getElementById('focus-mode-btn');
 
         // Utility functions
         function showStep(stepId) {
@@ -560,6 +798,152 @@
             updateUploadCount();
         }
 
+        // Review Mode Functions
+        function enterReviewMode() {
+            reviewIndex = 0;
+            updateReviewDisplay();
+            showStep('review-step');
+        }
+
+        function updateReviewDisplay() {
+            if (students.length > 0) {
+                const student = students[reviewIndex];
+                reviewPhoto.src = student.imageUrl;
+                reviewPhoto.alt = student.name;
+                reviewName.textContent = student.name;
+                document.getElementById('review-progress').textContent = 
+                    `${reviewIndex + 1} of ${students.length}`;
+                
+                prevStudentBtn.disabled = reviewIndex === 0;
+                nextStudentBtn.disabled = reviewIndex === students.length - 1;
+            }
+        }
+
+        function navigateReview(direction) {
+            if (direction === 'next' && reviewIndex < students.length - 1) {
+                reviewIndex++;
+            } else if (direction === 'prev' && reviewIndex > 0) {
+                reviewIndex--;
+            }
+            updateReviewDisplay();
+        }
+
+        // Game Settings Functions
+        function applyGameSettings() {
+            // Get difficulty level
+            const difficultyRadio = document.querySelector('input[name="difficulty"]:checked');
+            difficultyLevel = parseInt(difficultyRadio.value);
+            
+            // Get game mode
+            const gameModeRadio = document.querySelector('input[name="gameMode"]:checked');
+            gameMode = gameModeRadio.value;
+            
+            // Get accessibility options
+            accessibilityOptions.highContrast = document.getElementById('high-contrast').checked;
+            accessibilityOptions.keyboardHelp = document.getElementById('keyboard-help').checked;
+            accessibilityOptions.screenReader = document.getElementById('screen-reader').checked;
+            
+            // Apply accessibility settings
+            if (accessibilityOptions.highContrast) {
+                document.body.classList.add('high-contrast');
+            }
+            
+            if (accessibilityOptions.keyboardHelp) {
+                document.getElementById('keyboard-shortcuts').style.display = 'block';
+            }
+            
+            // Initialize progress tracking for all students
+            students.forEach(student => {
+                if (!studentProgress[student.id]) {
+                    studentProgress[student.id] = { correct: 0, incorrect: 0, name: student.name };
+                }
+            });
+        }
+
+        // Progress Tracking Functions
+        function recordAnswer(studentId, isCorrect) {
+            if (!studentProgress[studentId]) {
+                const student = students.find(s => s.id === studentId);
+                studentProgress[studentId] = { correct: 0, incorrect: 0, name: student.name };
+            }
+            
+            if (isCorrect) {
+                studentProgress[studentId].correct++;
+            } else {
+                studentProgress[studentId].incorrect++;
+            }
+        }
+
+        function getDifficultStudents() {
+            return Object.values(studentProgress)
+                .filter(progress => progress.incorrect > progress.correct)
+                .sort((a, b) => b.incorrect - a.incorrect);
+        }
+
+        function getMasteredStudents() {
+            return Object.values(studentProgress)
+                .filter(progress => progress.correct > 0 && progress.incorrect === 0);
+        }
+
+        function generateFocusModeQuestions() {
+            const difficultStudents = getDifficultStudents();
+            if (difficultStudents.length === 0) {
+                return [...students];
+            }
+            
+            // Create more questions for difficult students
+            const focusQuestions = [];
+            difficultStudents.forEach(progressData => {
+                const student = students.find(s => s.name === progressData.name);
+                if (student) {
+                    // Add this student 2-3 times based on difficulty
+                    const repetitions = Math.min(3, progressData.incorrect + 1);
+                    for (let i = 0; i < repetitions; i++) {
+                        focusQuestions.push(student);
+                    }
+                }
+            });
+            
+            // Add other students once
+            students.forEach(student => {
+                const progress = studentProgress[student.id];
+                if (!progress || progress.incorrect <= progress.correct) {
+                    focusQuestions.push(student);
+                }
+            });
+            
+            return focusQuestions;
+        }
+
+        function showProgressSummary() {
+            const difficultStudents = getDifficultStudents();
+            const masteredStudents = getMasteredStudents();
+            
+            const difficultDiv = document.getElementById('difficult-students');
+            const masteredDiv = document.getElementById('mastered-students');
+            
+            if (difficultStudents.length > 0) {
+                difficultDiv.innerHTML = `
+                    <h5>Students to Review More:</h5>
+                    ${difficultStudents.map(s => 
+                        `<span class="student-tag difficult">${s.name} (${s.incorrect} missed)</span>`
+                    ).join('')}
+                `;
+                document.getElementById('focus-mode-btn').style.display = 'inline-block';
+            } else {
+                difficultDiv.innerHTML = '<h5>🎉 All students mastered!</h5>';
+            }
+            
+            if (masteredStudents.length > 0) {
+                masteredDiv.innerHTML = `
+                    <h5>Students Mastered:</h5>
+                    ${masteredStudents.map(s => 
+                        `<span class="student-tag mastered">${s.name}</span>`
+                    ).join('')}
+                `;
+            }
+        }
+
         // Game logic
         function initializeGame() {
             if (students.length < 2) {
@@ -567,8 +951,15 @@
                 return;
             }
 
-            // Create questions for all students
-            gameQuestions = [...students];
+            applyGameSettings();
+            
+            // Create questions based on game mode
+            if (gameMode === 'focus') {
+                gameQuestions = generateFocusModeQuestions();
+            } else {
+                gameQuestions = [...students];
+            }
+            
             shuffleArray(gameQuestions);
             currentQuestionIndex = 0;
             score = 0;
@@ -576,6 +967,8 @@
 
             document.getElementById('total-questions').textContent = gameQuestions.length;
             document.getElementById('total-students').textContent = gameQuestions.length;
+            document.getElementById('difficulty-display').textContent = 
+                `Difficulty: ${difficultyLevel === 2 ? 'Easy' : difficultyLevel === 3 ? 'Medium' : difficultyLevel === 4 ? 'Hard' : 'Expert'}`;
             
             showNextQuestion();
             showStep('game-step');
@@ -616,37 +1009,55 @@
         function generateOptions(correctStudent) {
             const options = [correctStudent];
             
-            // Add 3 random incorrect options
+            // Add incorrect options based on difficulty level
             const otherStudents = students.filter(s => s.id !== correctStudent.id);
-            while (options.length < 4 && otherStudents.length > 0) {
+            const numberOfOptions = Math.min(difficultyLevel, otherStudents.length + 1);
+            
+            while (options.length < numberOfOptions && otherStudents.length > 0) {
                 const randomIndex = Math.floor(Math.random() * otherStudents.length);
                 const randomStudent = otherStudents.splice(randomIndex, 1)[0];
                 options.push(randomStudent);
             }
 
-            // If we don't have enough students, duplicate some names (shouldn't happen with validation)
-            while (options.length < 4) {
-                options.push(options[Math.floor(Math.random() * options.length)]);
-            }
-
             shuffleArray(options);
 
-            // Render options
+            // Render options with keyboard support
             optionsGrid.innerHTML = '';
-            options.forEach(option => {
+            optionsGrid.style.gridTemplateColumns = numberOfOptions <= 3 ? 
+                `repeat(${numberOfOptions}, 1fr)` : 'repeat(2, 1fr)';
+                
+            options.forEach((option, index) => {
                 const button = document.createElement('button');
                 button.className = 'btn option-btn';
                 button.textContent = option.name;
-                button.onclick = () => selectOption(option.id === correctStudent.id, option.name);
+                button.setAttribute('data-key', index + 1);
+                button.setAttribute('tabindex', '0');
+                button.setAttribute('aria-label', `Option ${index + 1}: ${option.name}`);
+                
+                if (accessibilityOptions.keyboardHelp) {
+                    button.innerHTML = `<span class="sr-only">Press ${index + 1} or click:</span> ${option.name}`;
+                }
+                
+                button.onclick = () => selectOption(option.id === correctStudent.id, option.name, correctStudent.id);
+                button.onkeydown = (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selectOption(option.id === correctStudent.id, option.name, correctStudent.id);
+                    }
+                };
+                
                 optionsGrid.appendChild(button);
             });
         }
 
-        function selectOption(isCorrect, selectedName) {
+        function selectOption(isCorrect, selectedName, studentId) {
             // Disable all option buttons
             document.querySelectorAll('.option-btn').forEach(btn => {
                 btn.disabled = true;
             });
+
+            // Record answer for progress tracking
+            recordAnswer(studentId, isCorrect);
 
             if (isCorrect) {
                 score++;
@@ -666,6 +1077,7 @@
         function showFinalScore() {
             const percentage = Math.round((score / gameQuestions.length) * 100);
             document.getElementById('final-score-text').textContent = `${score}/${gameQuestions.length} (${percentage}%)`;
+            showProgressSummary();
             showStep('final-step');
         }
 
@@ -695,6 +1107,40 @@
                 return;
             }
 
+            showStep('game-setup-step');
+        });
+
+        // New event listeners for enhanced features
+        reviewModeBtn.addEventListener('click', () => {
+            enterReviewMode();
+        });
+
+        prevStudentBtn.addEventListener('click', () => {
+            navigateReview('prev');
+        });
+
+        nextStudentBtn.addEventListener('click', () => {
+            navigateReview('next');
+        });
+
+        backToEditBtn.addEventListener('click', () => {
+            showStep('edit-step');
+        });
+
+        startGameFromReviewBtn.addEventListener('click', () => {
+            showStep('game-setup-step');
+        });
+
+        backToReviewBtn.addEventListener('click', () => {
+            showStep('review-step');
+        });
+
+        startGameFinalBtn.addEventListener('click', () => {
+            initializeGame();
+        });
+
+        focusModeBtn.addEventListener('click', () => {
+            gameMode = 'focus';
             initializeGame();
         });
 
@@ -721,6 +1167,46 @@
             updateUploadCount();
             fileInput.value = '';
             showStep('upload-step');
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Only handle shortcuts if not typing in an input field
+            if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
+            
+            const currentStep = document.querySelector('.step.active');
+            
+            if (currentStep && currentStep.id === 'review-step') {
+                // Review mode navigation
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    navigateReview('prev');
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    navigateReview('next');
+                }
+            } else if (currentStep && currentStep.id === 'game-step') {
+                // Game shortcuts
+                if (e.key >= '1' && e.key <= '6') {
+                    e.preventDefault();
+                    const optionIndex = parseInt(e.key) - 1;
+                    const options = document.querySelectorAll('.option-btn');
+                    if (options[optionIndex] && !options[optionIndex].disabled) {
+                        options[optionIndex].click();
+                    }
+                } else if (e.key === ' ' && nextQuestionBtn.style.display !== 'none') {
+                    e.preventDefault();
+                    nextQuestionBtn.click();
+                } else if (e.key.toLowerCase() === 'r') {
+                    e.preventDefault();
+                    restartGameBtn.click();
+                } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    if (confirm('Return to game settings?')) {
+                        showStep('game-setup-step');
+                    }
+                }
+            }
         });
 
         // Initialize

@@ -13,15 +13,24 @@ Interface preferences: Intuitive click interactions - drag/drop area should open
 
 ### Frontend Architecture
 - **Single Page Application (SPA)**: Built with vanilla HTML, CSS, and JavaScript without any frontend frameworks
-- **Step-based Interface**: Uses a multi-step wizard pattern with CSS classes to show/hide different sections
+- **Enhanced Multi-Step Interface**: Features upload, name editing, review mode, game setup, gameplay, and results with progress tracking
 - **Responsive Design**: Mobile-first approach with viewport meta tag and flexible layouts
+- **Accessibility Features**: High contrast mode, keyboard shortcuts, screen reader support, and ARIA labels
 - **Modern CSS**: Utilizes CSS Grid/Flexbox for layouts, CSS custom properties, and modern styling techniques
 
+### Enhanced Game Features
+- **Review Mode**: Interactive student gallery with keyboard/click navigation for pre-game study
+- **Difficulty Levels**: Easy (2), Medium (3), Hard (4), Expert (6) multiple choice options
+- **Game Modes**: Normal (each student once) and Focus Mode (repeat difficult students)
+- **Progress Tracking**: Tracks correct/incorrect answers per student, shows mastered vs. difficult students
+- **Keyboard Shortcuts**: Number keys (1-6) for answers, Space for next, R for restart, arrows for navigation
+- **Accessibility**: High contrast mode, keyboard help display, screen reader support with ARIA labels
+
 ### UI/UX Design Patterns
-- **Progressive Disclosure**: Information and functionality revealed through steps to reduce cognitive load
-- **Privacy-First Design**: Prominent privacy notice indicates data handling considerations
-- **Accessible Design**: Semantic HTML structure and appropriate color contrast ratios
-- **Visual Hierarchy**: Clear typography scale and spacing system for improved readability
+- **Progressive Disclosure**: Multi-step workflow from upload → edit → review → settings → game → results
+- **Privacy-First Design**: Prominent privacy notice indicates client-side only processing
+- **Accessible Design**: Full keyboard navigation, screen reader support, and high contrast mode
+- **Visual Hierarchy**: Clear typography scale and spacing system with progress indicators
 
 ### Styling Architecture
 - **CSS-in-HTML**: All styles contained within the HTML file for simplicity
