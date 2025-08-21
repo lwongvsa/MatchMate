@@ -854,29 +854,34 @@
         function generateFocusModeQuestions() {
             const difficultStudents = getDifficultStudents();
             if (difficultStudents.length === 0) {
+                // If no difficult students, just do a regular game
                 return [...students];
             }
             
-            // Create more questions for difficult students
             const focusQuestions = [];
+            
+            // Add difficult students multiple times (much more repetition)
             difficultStudents.forEach(progressData => {
                 const student = students.find(s => s.name === progressData.name);
                 if (student) {
-                    // Add this student 2-3 times based on difficulty
-                    const repetitions = Math.min(3, progressData.incorrect + 1);
+                    // Add 3-5 times based on how many times they got it wrong
+                    const repetitions = Math.min(5, progressData.incorrect * 2 + 2);
                     for (let i = 0; i < repetitions; i++) {
                         focusQuestions.push(student);
                     }
                 }
             });
             
-            // Add other students once
-            students.forEach(student => {
-                const progress = studentProgress[student.id];
-                if (!progress || progress.incorrect <= progress.correct) {
-                    focusQuestions.push(student);
-                }
-            });
+            // Only add mastered students once (or skip them entirely if we have enough difficult ones)
+            const masteredStudents = getMasteredStudents();
+            if (focusQuestions.length < 10) { // Only add mastered if we need more questions
+                masteredStudents.forEach(progressData => {
+                    const student = students.find(s => s.name === progressData.name);
+                    if (student) {
+                        focusQuestions.push(student);
+                    }
+                });
+            }
             
             return focusQuestions;
         }
@@ -889,13 +894,20 @@
             const masteredDiv = document.getElementById('mastered-students');
             
             if (difficultStudents.length > 0) {
+                const focusExplanation = gameMode === 'focus' ? 
+                    '<p style="font-size: 12px; color: #666; margin-top: 8px;"><em>Focus Mode: These students appeared multiple times to help you practice them more.</em></p>' : '';
+                
                 difficultDiv.innerHTML = `
                     <h5>Students to Review More:</h5>
                     ${difficultStudents.map(s => 
                         `<span class="student-tag difficult">${s.name} (${s.incorrect} missed)</span>`
                     ).join('')}
+                    ${focusExplanation}
                 `;
-                document.getElementById('focus-mode-btn').style.display = 'inline-block';
+                
+                if (gameMode !== 'focus') {
+                    document.getElementById('focus-mode-btn').style.display = 'inline-block';
+                }
             } else {
                 difficultDiv.innerHTML = '<h5>🎉 All students mastered!</h5>';
             }
@@ -933,8 +945,10 @@
 
             document.getElementById('total-questions').textContent = gameQuestions.length;
             document.getElementById('total-students').textContent = gameQuestions.length;
-            document.getElementById('difficulty-display').textContent = 
-                `Difficulty: ${difficultyLevel === 2 ? 'Easy' : difficultyLevel === 3 ? 'Medium' : difficultyLevel === 4 ? 'Hard' : 'Expert'}`;
+            
+            const difficultyText = difficultyLevel === 2 ? 'Easy' : difficultyLevel === 3 ? 'Medium' : difficultyLevel === 4 ? 'Hard' : 'Expert';
+            const modeText = gameMode === 'focus' ? ' - Focus Mode' : '';
+            document.getElementById('difficulty-display').textContent = `Difficulty: ${difficultyText}${modeText}`;
             
             showNextQuestion();
             showStep('game-step');
