@@ -521,6 +521,14 @@
             handleFiles(e.target.files);
         });
 
+        // Click handler for upload area
+        uploadArea.addEventListener('click', (e) => {
+            // Only trigger file input if not clicking on the actual file input
+            if (e.target !== fileInput) {
+                fileInput.click();
+            }
+        });
+
         // Student list management
         function renderStudentList() {
             studentList.innerHTML = '';

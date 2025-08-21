@@ -2,11 +2,12 @@
 
 ## Overview
 
-A web-based application designed to help match student names, likely for educational or administrative purposes. The tool appears to be a single-page application built with vanilla HTML, CSS, and JavaScript, featuring a step-by-step interface with privacy considerations built in.
+A complete client-side web application that helps teachers memorize student names through a photo-matching game. Built as a single-page application with vanilla HTML, CSS, and JavaScript, featuring drag-and-drop photo upload, name editing, and an interactive matching game with scoring.
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Interface preferences: Intuitive click interactions - drag/drop area should open file explorer when clicked.
 
 ## System Architecture
 
