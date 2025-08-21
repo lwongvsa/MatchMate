@@ -24,7 +24,7 @@ Interface preferences: Intuitive click interactions - drag/drop area should open
 - **Game Modes**: Normal (each student once) and Focus Mode (repeat difficult students)
 - **Progress Tracking**: Tracks correct/incorrect answers per student, shows mastered vs. difficult students
 - **Keyboard Shortcuts**: Number keys (1-6) for answers, Space for next, R for restart, arrows for navigation
-- **Accessibility**: High contrast mode, keyboard help display, screen reader support with ARIA labels
+- **Accessibility**: Keyboard help display, screen reader support with ARIA labels
 
 ### UI/UX Design Patterns
 - **Progressive Disclosure**: Multi-step workflow from upload → edit → review → settings → game → results

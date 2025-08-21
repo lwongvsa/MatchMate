@@ -395,34 +395,7 @@
             color: #2e7d32;
         }
 
-        /* High Contrast Mode */
-        .high-contrast {
-            background: #000 !important;
-            color: #fff !important;
-        }
 
-        .high-contrast .container {
-            background: #111 !important;
-            color: #fff !important;
-            border: 2px solid #fff;
-        }
-
-        .high-contrast .btn {
-            background: #fff !important;
-            color: #000 !important;
-            border: 2px solid #fff;
-        }
-
-        .high-contrast .option-btn {
-            background: #333 !important;
-            color: #fff !important;
-            border: 2px solid #fff;
-        }
-
-        .high-contrast .option-btn:hover {
-            background: #fff !important;
-            color: #000 !important;
-        }
 
         /* Screen reader support */
         .sr-only {
@@ -506,7 +479,7 @@
             <h2>Review Mode - Study Your Students</h2>
             <p style="margin-bottom: 20px; color: #666; text-align: center;">Take your time to study each student before starting the game. Use keyboard arrows or click to navigate.</p>
             
-            <div class="review-area">
+            <div class="review-area" style="text-align: center;">
                 <div class="review-photo-container">
                     <img id="review-photo" class="game-photo" src="" alt="Student photo">
                     <h3 id="review-name" style="text-align: center; margin-top: 15px; font-size: 1.5em; color: #333;"></h3>
@@ -552,7 +525,6 @@
                 <div class="setting-group">
                     <h3>Accessibility</h3>
                     <div class="accessibility-options">
-                        <label><input type="checkbox" id="high-contrast"> High contrast mode</label>
                         <label><input type="checkbox" id="keyboard-help"> Show keyboard shortcuts</label>
                         <label><input type="checkbox" id="screen-reader"> Screen reader support</label>
                     </div>
@@ -632,7 +604,6 @@
         let gameMode = 'normal';
         let studentProgress = {}; // Track correct/incorrect answers per student
         let accessibilityOptions = {
-            highContrast: false,
             keyboardHelp: false,
             screenReader: false
         };
@@ -839,15 +810,10 @@
             gameMode = gameModeRadio.value;
             
             // Get accessibility options
-            accessibilityOptions.highContrast = document.getElementById('high-contrast').checked;
             accessibilityOptions.keyboardHelp = document.getElementById('keyboard-help').checked;
             accessibilityOptions.screenReader = document.getElementById('screen-reader').checked;
             
             // Apply accessibility settings
-            if (accessibilityOptions.highContrast) {
-                document.body.classList.add('high-contrast');
-            }
-            
             if (accessibilityOptions.keyboardHelp) {
                 document.getElementById('keyboard-shortcuts').style.display = 'block';
             }
