@@ -1124,15 +1124,21 @@
         });
 
         startOverBtn.addEventListener('click', () => {
-            students.forEach(student => URL.revokeObjectURL(student.imageUrl));
-            students = [];
+            // Keep students but reset game state
             gameQuestions = [];
             currentQuestionIndex = 0;
             score = 0;
             gameStarted = false;
-            updateUploadCount();
-            fileInput.value = '';
-            showStep('upload-step');
+            reviewIndex = 0;
+            studentProgress = {}; // Clear progress tracking
+            
+            // Go back to edit step since photos are already uploaded
+            if (students.length > 0) {
+                renderStudentList();
+                showStep('edit-step');
+            } else {
+                showStep('upload-step');
+            }
         });
 
         // Keyboard shortcuts
